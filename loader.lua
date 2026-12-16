@@ -14,6 +14,7 @@ local PAYLOAD_PARTS = {
     "https://raw.githubusercontent.com/robAnikAi/universal-menu/main/dist/payload.004.txt",
     "https://raw.githubusercontent.com/robAnikAi/universal-menu/main/dist/payload.005.txt",
     "https://raw.githubusercontent.com/robAnikAi/universal-menu/main/dist/payload.006.txt",
+    "https://raw.githubusercontent.com/robAnikAi/universal-menu/main/dist/payload.007.txt",
 }
 local SECRET = "Um7xQ2pLk9VzR4tNw8Yc3Hb6"
 
