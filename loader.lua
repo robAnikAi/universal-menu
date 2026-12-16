@@ -1,193 +1,56 @@
---[[
-    Universal Menu — loader (точка входа для loadstring).
-    Запуск в игре:
-        loadstring(game:HttpGet("https://raw.githubusercontent.com/robAnikAi/universal-menu/main/loader.lua"))()
-
-    Этот файл — шаблон. build.mjs подставляет сюда адреса частей payload
-    и секрет, после чего сохраняет готовый loader.lua в корень проекта.
-]]
-
-local PAYLOAD_PARTS = {
-    "https://raw.githubusercontent.com/robAnikAi/universal-menu/main/dist/payload.001.txt",
-    "https://raw.githubusercontent.com/robAnikAi/universal-menu/main/dist/payload.002.txt",
-    "https://raw.githubusercontent.com/robAnikAi/universal-menu/main/dist/payload.003.txt",
-    "https://raw.githubusercontent.com/robAnikAi/universal-menu/main/dist/payload.004.txt",
-    "https://raw.githubusercontent.com/robAnikAi/universal-menu/main/dist/payload.005.txt",
-    "https://raw.githubusercontent.com/robAnikAi/universal-menu/main/dist/payload.006.txt",
-    "https://raw.githubusercontent.com/robAnikAi/universal-menu/main/dist/payload.007.txt",
+local a={
+  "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"
 }
-local SECRET = "Um7xQ2pLk9VzR4tNw8Yc3Hb6"
-
-local function notify(text)
-    pcall(function()
-        game:GetService("StarterGui"):SetCore("SendNotification", {
-            Title = "Universal Menu",
-            Text = tostring(text),
-            Duration = 8,
-        })
-    end)
-end
-
-local function fail(text)
-    warn("[UniversalMenu] " .. tostring(text))
-    notify(text)
-end
-
--- GET-запрос через то, что умеет исполнитель
-local function fetchUrl(url)
-    local ok, res = pcall(function() return game:HttpGet(url) end)
-    if ok and type(res) == "string" and #res > 0 then return res end
-    ok, res = pcall(function() return game:HttpGetAsync(url) end)
-    if ok and type(res) == "string" and #res > 0 then return res end
-    if type(request) == "function" then
-        local ok2, r = pcall(request, { Url = url, Method = "GET" })
-        if ok2 and type(r) == "table" and type(r.Body) == "string" then return r.Body end
+local k={57,56,53,49,49,55,102,98,50,53,49,53,51,57,52,53,56,99,99,50,101,99,48,102}
+local b=table.concat(a)
+local B="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+local o,n,v,t={},0,0,0
+for i=1,#b do
+  local c=string.sub(b,i,i)
+  if c~="=" then
+    local p=string.find(B,c,1,true)
+    if p then
+      v=v*64+(p-1)
+      t=t+6
+      while t>=8 do
+        t=t-8
+        local q=2^t
+        local y=math.floor(v/q)
+        v=v-y*q
+        n=n+1
+        o[n]=string.char(y)
+      end
     end
-    if type(http_request) == "function" then
-        local ok2, r = pcall(http_request, { Url = url, Method = "GET" })
-        if ok2 and type(r) == "table" and type(r.Body) == "string" then return r.Body end
-    end
-    if type(syn) == "table" and type(syn.request) == "function" then
-        local ok2, r = pcall(syn.request, { Url = url, Method = "GET" })
-        if ok2 and type(r) == "table" and type(r.Body) == "string" then return r.Body end
-    end
-    return nil
+  end
 end
-
--- @decrypt:start
--- Расшифровка payload: base64 -> XOR (Lehmer PRNG) -> LZ4 block.
--- Тот же алгоритм, что в build.mjs. Чистая арифметика: работает без bit32, в любом Lua.
-local B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
-
-local function b64decode(s)
-    local out = {}
-    local n = 0
-    local buffer = 0
-    local bits = 0
-    for i = 1, #s do
-        local c = string.sub(s, i, i)
-        if c ~= "=" then
-            local v = string.find(B64, c, 1, true)
-            if v then
-                buffer = buffer * 64 + (v - 1)
-                bits = bits + 6
-                if bits >= 8 then
-                    bits = bits - 8
-                    local pow = 2 ^ bits
-                    local byte = math.floor(buffer / pow)
-                    buffer = buffer - byte * pow
-                    n = n + 1
-                    out[n] = string.char(byte)
-                end
-            end
-        end
-    end
-    return table.concat(out)
+local d=table.concat(o)
+local s=7
+for i=1,#k do
+  s=(s*131+k[i])%2147483647
 end
-
-local function bxor(a, b)
-    local r, bitv = 0, 1
-    while a > 0 or b > 0 do
-        local x = a % 2
-        local y = b % 2
-        if x ~= y then r = r + bitv end
-        a = math.floor(a / 2)
-        b = math.floor(b / 2)
-        bitv = bitv * 2
-    end
-    return r
+if s<=1 then s=1234567 end
+local r={}
+for i=1,#d do
+  s=(s*48271)%2147483647
+  local x=string.byte(d,i)
+  local y=s%256
+  local z,m=0,1
+  while x>0 or y>0 do
+    local xb=x%2
+    local yb=y%2
+    if xb~=yb then z=z+m end
+    x=math.floor(x/2)
+    y=math.floor(y/2)
+    m=m*2
+  end
+  r[i]=string.char(z)
 end
-
-local function lz4decode(src)
-    local out = {}
-    local n = 0
-    local i = 1
-    local len = #src
-    while i <= len do
-        local token = string.byte(src, i)
-        i = i + 1
-        local litLen = math.floor(token / 16)
-        if litLen == 15 then
-            while true do
-                local b = string.byte(src, i)
-                i = i + 1
-                litLen = litLen + b
-                if b ~= 255 then break end
-            end
-        end
-        for _ = 1, litLen do
-            n = n + 1
-            out[n] = string.sub(src, i, i)
-            i = i + 1
-        end
-        if i > len then break end
-        local offset = string.byte(src, i) + string.byte(src, i + 1) * 256
-        i = i + 2
-        local matchLen = token % 16
-        if matchLen == 15 then
-            while true do
-                local b = string.byte(src, i)
-                i = i + 1
-                matchLen = matchLen + b
-                if b ~= 255 then break end
-            end
-        end
-        matchLen = matchLen + 4
-        local start = n - offset + 1
-        for k = 0, matchLen - 1 do
-            n = n + 1
-            out[n] = out[start + k]
-        end
-    end
-    return table.concat(out)
-end
-
-local function decrypt(b64, secret)
-    local data = b64decode(b64)
-    local state = 7
-    for i = 1, #secret do
-        state = (state * 131 + string.byte(secret, i)) % 2147483647
-    end
-    if state <= 1 then state = 1234567 end
-    local packed = {}
-    for i = 1, #data do
-        state = (state * 48271) % 2147483647
-        local k = state % 256
-        packed[i] = string.char(bxor(string.byte(data, i), k))
-    end
-    return lz4decode(table.concat(packed))
-end
--- @decrypt:end
-
--- скачиваем части payload и склеиваем в одну base64-строку
--- (строки-заголовки, которые начинаются с "!", отбрасываем)
-local parts = {}
-for i = 1, #PAYLOAD_PARTS do
-    local chunk = fetchUrl(PAYLOAD_PARTS[i])
-    if not chunk or #chunk == 0 then
-        fail("Не удалось скачать меню. Проверь соединение с интернетом и попробуй ещё раз.")
-        return
-    end
-    -- Заголовок части начинается с "!". В Lua "^" — якорь только в начале всего
-    -- паттерна, поэтому срезаем отдельно в начале чанка и после перевода строки.
-    chunk = chunk:gsub("^![^%c]*", "")
-    chunk = chunk:gsub("%c![^%c]*", "")
-    parts[i] = (chunk:gsub("%s+", ""))
-end
-
-local okDec, source = pcall(decrypt, table.concat(parts), SECRET)
-if not okDec or type(source) ~= "string" then
-    fail("Не удалось расшифровать меню. Попробуй позже.")
-    return
-end
-
-local menuChunk = loadstring(source)
-if not menuChunk then
-    fail("Не удалось подготовить меню к запуску. Попробуй позже.")
-    return
-end
-
-local okRun, runErr = pcall(menuChunk)
-if not okRun then
-    fail("Ошибка запуска меню: " .. tostring(runErr))
-end
+local f=(loadstring or load)(table.concat(r))
+if f then f() end
