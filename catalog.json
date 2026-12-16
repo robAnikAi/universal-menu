@@ -1,0 +1,14 @@
+{
+  "tabs": [
+    {
+      "name": "RobaWare",
+      "section": "Проверка",
+      "scripts": [
+        {
+          "name": "Тестовый скрипт",
+          "url": "https://raw.githubusercontent.com/robAnikAi/universal-menu/main/scripts/test.lua"
+        }
+      ]
+    }
+  ]
+}
